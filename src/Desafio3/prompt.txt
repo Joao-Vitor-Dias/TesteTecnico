@@ -1,0 +1,10 @@
+
+Me faca um programa na linguagem Java que calcule a media de um boletim escolar.
+Com uma Classe Aluno onde ele tem as propriedades nome(sera uma String) e notas (vai ser uma Lista de booleans).
+E construa uma classe Boletim que calcula a media das notas.
+Permita adicionar as notas ao alunos e exibir a sua media.
+Sendo que se a nota for maior ou igual a 7 ele sera "Aprovado" senao "Reprovado".
+Todas as classes devem conter os Getters e Setters + o Construtor.
+E faca uma verificacao para que nem uma nota possa ser maior que 10 e nem menor que 0.
+
+
