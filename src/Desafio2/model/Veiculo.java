@@ -2,7 +2,7 @@ package Desafio2.model;
 
 
 
-public abstract class Veiculo {
+public abstract class Veiculo{
 
     private String nome;
     private double velocidade;

@@ -9,9 +9,6 @@ public class MainDesafio1 {
 
         Scanner sc = new Scanner(System.in);
 
-        HashMap<Character, Integer> palavraInversa = new HashMap<>();
-        HashMap<Character, Integer> palavraInversa2 = new HashMap<>();
-
         System.out.println("Escreva a primeira palavra");
         String palavra1 = sc.nextLine();
         System.out.println("Escreva a segunda palavra");
@@ -19,39 +16,13 @@ public class MainDesafio1 {
 
         boolean isAnagrama = true;
 
-
-        char [] palavraFormatada1 = palavra1.replace(" ", "").toLowerCase().toCharArray();
         char [] palavraFormatada2 = palavra2.replace(" ", "").toLowerCase().toCharArray();
 
-        for (int i = 0; i < palavraFormatada1.length; i++){
+        HashMap<Character, Integer> quantidadeChar = formatarPalavra(palavra1);
+        HashMap<Character, Integer> quantidadeChar2 = formatarPalavra(palavra2);
 
-            if (!palavraInversa.containsKey(palavraFormatada1[i])){
-                palavraInversa.put(palavraFormatada1[i],1);
-            }else {
-                int valorAntigo = palavraInversa.get(palavraFormatada1[i]);
-                int novoValor = valorAntigo + 1;
-                palavraInversa.replace(palavraFormatada1[i],novoValor);
-            }
 
-        }
-
-        for (int i = 0; i < palavraFormatada2.length; i++){
-
-            if (!palavraInversa2.containsKey(palavraFormatada2[i])){
-                palavraInversa2.put(palavraFormatada2[i],1);
-            }else {
-                int valorAntigo = palavraInversa2.get(palavraFormatada2[i]);
-                int novoValor = valorAntigo + 1;
-                palavraInversa2.replace(palavraFormatada2[i],novoValor);
-            }
-
-        }
-
-        for (char key : palavraInversa.keySet()){
-            if (!palavraInversa.get(key).equals(palavraInversa2.get(key))){
-                isAnagrama = false;
-            }
-        }
+        isAnagrama = conferirAnagrama(quantidadeChar,quantidadeChar2);
 
 
         if (isAnagrama){
@@ -59,6 +30,47 @@ public class MainDesafio1 {
         }else {
             System.out.println("As palavras nao sao um anagrama");
         }
+
+        sc.close();
+    }
+
+    private static HashMap<Character,Integer> formatarPalavra(String palavra){
+
+        HashMap<Character, Integer> quantidadeChar = new HashMap<>();
+
+        char [] palavraFormatada = palavra.replace(" ", "").toLowerCase().toCharArray();
+
+        for (char c : palavraFormatada) {
+
+            if (!quantidadeChar.containsKey(c)) {
+                quantidadeChar.put(c, 1);
+            } else {
+                int valorAntigo = quantidadeChar.get(c);
+                int novoValor = valorAntigo + 1;
+                quantidadeChar.replace(c, novoValor);
+            }
+
+        }
+
+        return quantidadeChar;
+
+    }
+
+    private static boolean conferirAnagrama(HashMap<Character, Integer> map1, HashMap<Character, Integer> map2){
+
+        if (!(map1.size() == map2.size())){
+            return false;
+        }
+
+        for (char key : map1.keySet()){
+
+            if (!(map1.get(key).equals(map2.get(key)))){
+                return false;
+            }
+
+        }
+
+        return true;
 
     }
 
